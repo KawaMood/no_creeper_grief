@@ -1,4 +1,9 @@
 {
-    "replace": false,
-    "values": [{ "required": false, "id": "pk_no_cr:_main/load" }]
+  "replace": false,
+  "values": [
+    {
+      "required": false,
+      "id": "pk_no_cr:_main/load"
+    }
+  ]
 }
