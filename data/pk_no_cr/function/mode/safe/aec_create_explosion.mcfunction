@@ -12,6 +12,6 @@ data remove entity @s potion_contents.custom_effects[{id:"minecraft:luck",amplif
 execute unless data entity @s potion_contents.custom_effects[-1] run kill @s
 
 # Store and change mob_griefing
-execute unless score $gamerule.mob_griefing.saved pk.value matches 1 store success score $gamerule.mob_griefing.previous_value pk.value run gamerule mob_griefing false
-scoreboard players set $gamerule.mob_griefing.saved pk.value 1
-schedule function pk_no_cr:mode/safe/restore_gamerule 2t replace
+#   As Paper has per-dimension gamerules, it requires to save the current dimension to restore the gamerule in the same one.
+execute positioned -30000000 0 0 summon piglin_brute run function pk_no_cr:helpers/mob_griefing/append
+schedule function pk_no_cr:helpers/mob_griefing/restore/start 2t replace

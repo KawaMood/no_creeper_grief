@@ -1,0 +1,1 @@
+$execute in $(dimension) run gamerule mob_griefing $(state)

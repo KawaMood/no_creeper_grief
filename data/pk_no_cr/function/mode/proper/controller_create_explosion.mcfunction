@@ -8,6 +8,6 @@ execute if entity @s[tag=pk.no_cr.powered] run data modify entity @e[type=creepe
 tag @e[type=creeper,tag=pk.current.creeper,distance=..2,limit=1] remove pk.current.creeper
 
 # Store and change mob_griefing
-execute unless score $gamerule.mob_griefing.saved pk.value matches 1 store success score $gamerule.mob_griefing.previous_value pk.value run gamerule mob_griefing false
-scoreboard players set $gamerule.mob_griefing.saved pk.value 1
-schedule function pk_no_cr:mode/proper/restore_gamerule 2t replace
+#   As Paper has per-dimension gamerules, it requires to save the current dimension to restore the gamerule in the same one.
+execute positioned -30000000 0 0 summon piglin_brute run function pk_no_cr:helpers/mob_griefing/append
+schedule function pk_no_cr:helpers/mob_griefing/restore/start 2t replace
